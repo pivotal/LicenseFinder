@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'bundler'
-require 'securerandom'
 
 module LicenseFinder
   class Bundler < PackageManager
@@ -27,7 +26,7 @@ module LicenseFinder
     def prepare_command
       ignored_groups_argument = !ignored_groups.empty? ? "--without #{ignored_groups.to_a.join(' ')}" : ''
 
-      gem_path = "lf-bundler-gems-#{SecureRandom.uuid}"
+      gem_path = '.bundle/license_finder'
       logger.info self.class, "Running bundle install for #{Dir.pwd} with path #{gem_path}", color: :blue
 
       "bundle install #{ignored_groups_argument} --path #{gem_path}".strip
